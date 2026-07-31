@@ -25,7 +25,7 @@
 #
 # STATISTICS
 # C : 2021/04/08
-# M : 2026/03/17
+# M : 2026/07/29
 # D : Statistics management.
 
 qdb_setup() {
@@ -362,6 +362,7 @@ rating() {
     }
 
     qdb mpdmusic 'w stat:'$SONGID' rating '$((r*2))'' || return 1
+    plugin_notify "rating"
     message M "$(get_current "%artist%: %title%") [$cr → $r]"
     return 0
   }
