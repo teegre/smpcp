@@ -6,15 +6,18 @@ Plugins must be written in Bash.
 
 ## Plugins Location
 
-Plugins must be installed in `$XDG_CONFIG_HOME/.config/smpcp/plugins` and must be stored in separate directories.
+Plugins must be installed in `$XDG_CONFIG_HOME/.config/smpcp/plugins` and must
+be stored in separate directories.
 
 ## Plugin functions
 
 Name of exposed plugin functions must be prefixed with `plug_`.
 
-If the plugin needs to receive player events, a function named `__plug_plugin-name_notify` must be created.
+If the plugin needs to receive player events, a function named
+`__plug_plugin-name_notify` must be created.
 
-This function is called each time a player event occurs and event is passed as the first and only argument `$1`.
+This function is called each time a player event occurs and event is passed as
+the first and only argument `$1`.
 
 Player events are:
 
@@ -26,6 +29,7 @@ Player events are:
 * `change` - a new song is playing
 * `add` - new songs are added
 * `added` - new songs were added
+* `rating` - the current song rating has changed
 * `quit` - daemon is quitting
 
 ## Plugin version
@@ -34,7 +38,8 @@ The global variable `$PLUG_PLUGIN-NAME_VERSION` is used to set plugin version.
 
 ## Plugin Help
 
-The function "help_plugin-function" is used to print function's arguments and a short description, e.g.:
+The function `help_plugin-function` is used to print function's arguments and
+a short description, e.g.:
 
 ```bash
 _help_myfunction() {
@@ -202,7 +207,8 @@ Check MPD Protocol Documentation for the full list of commands:
 [https://mpd.readthedocs.io/en/stable/protocol.html](https://mpd.readthedocs.io/en/stable/protocol.html)
 
 `-x` sets netcat buffering output delay time to 1 second.  
-It prevents netcat from prematurely returning while an expensive task is running (i.e listall).
+It prevents netcat from prematurely returning while an expensive task is running
+(i.e listall).
 
 ### fcmd
 
@@ -232,7 +238,9 @@ Returns exit status 0 if playing or paused, 1 if stopped.
 
 Parses song information in the given format.
 
-This function is meant to be used with queue related commands such as *playlistinfo*.  
+This function is meant to be used with queue related commands such as
+*playlistinfo*.
+
 Use `-s` option when using with *lsinfo*, *search* or similar commands.
 
 Examples:
@@ -252,7 +260,8 @@ About formatting
 Format string can be anything and '%' enclosed tags are expanded  by *parse_song_info*
 
 If a tag is empty or missing, it is stripped from the source string.  
-A substring surrounded by double square brackets `[[tag: %tag%]]` is also stripped if it contains a missing or empty tag.
+A substring surrounded by double square brackets `[[tag: %tag%]]` is also
+stripped if it contains a missing or empty tag.
 
 For instance:
 
@@ -262,7 +271,8 @@ Since %missing-tag% doesn't exist, *parse_song_info* prints:
 
 `title: song title`
 
-By default, if no format string is given, *parse_song_info* displays song's filepath.  
+By default, if no format string is given, *parse_song_info* displays song's
+filepath.  
 
 Available metadata are:
 
@@ -314,7 +324,8 @@ Strip filename part from current song path or given **uri**.
 
 ### get_music_dir
 
-Print music directory location from **mpd** config command. If it fails, reads from **smpcp** settings.
+Print music directory location from **mpd** config command.
+If it fails, reads from **smpcp** settings.
 
 Exit status: 0 success, 1 failed.
 
@@ -322,9 +333,12 @@ Exit status: 0 success, 1 failed.
 
 Usage: `get_albumart [uri]`
 
-Searches for album art image files (cover.jpg, cover.png, folder.jpg, folder.png), creates a 64x64 pixels thumbnail and save it to `$XDG_HOME_CONFIG/smpcp/.cache` and print its path.
+Searches for album art image files (cover.jpg, cover.png, folder.jpg, folder.png),
+creates a 64x64 pixels thumbnail and save it to `$XDG_HOME_CONFIG/smpcp/.cache`
+and print its path.
 
-If no image file could be found, the function prints the path of the default cover image file.
+If no image file could be found, the function prints the path of the default
+cover image file.
 
 If a thumbnail already exists for this album, *get_album_art* prints its path.
 
