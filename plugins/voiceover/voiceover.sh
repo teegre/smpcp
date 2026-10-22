@@ -8,7 +8,7 @@
 #  ▀▀▀▀ ▀▀  █▪▀▀▀.▀   ·▀▀▀ .▀    plus+
 #
 # This file is a smpcp plugin.
-# Copyright (C) 2021, Stéphane MEYER.
+# Copyright (C) 2021-2026, Stéphane MEYER.
 #
 # Smpcp is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -25,10 +25,10 @@
 #
 # VOICEOVER
 # C : 2021/05/20
-# M : 2022/04/14
+# M : 2026/08/08
 # D : Random track artist/title or current time voiceover.
 
-export PLUG_VOICEOVER_VERSION="0.1.1"
+export PLUG_VOICEOVER_VERSION="0.1.2"
 
 __plug_voiceover_notify() {
   [[ $1 == "change" ]] && {
@@ -74,7 +74,7 @@ voiceover() {
 
   local radio
   radio="$(read_config radio_station_name)" ||
-    radio="music non stop radio"
+    radio="smpcp radio"
 
   local msg
   if [[ $1 == "time" ]]; then
@@ -100,7 +100,7 @@ voiceover() {
 
   if which pw-play &> /dev/null; then
     local player="pw-play"
-    avol="$((cvol/100)).$((cvol%100))"
+        avol="$(((cvol-20)/100)).$(((cvol-20)%100))"
   else
     local player="paplay"
     ((avol=65536*cvol/100))
@@ -117,4 +117,8 @@ voiceover() {
   ) &
 
   return 0
+}
+
+plug_voiceover() {
+    voiceover
 }
