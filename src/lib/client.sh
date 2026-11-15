@@ -25,7 +25,7 @@
 #
 # CLIENT
 # C │ 2021/04/02
-# M │ 2025/10/12
+# M │ 2026/11/15
 # D │ Basic MPD client.
 
 is_mpd() {
@@ -565,6 +565,8 @@ get_albumart() {
 get_album_info() {
   # print current album full info.
 
+  state || return
+
   local uri
   uri="$(get_current)"
 
@@ -584,9 +586,9 @@ get_album_info() {
 
   if [[ $albumartist && $artist != "$albumartist" ]]; then
     local VA=1 # stands for various artists
-    fmt="%track%→%artist%→%title%→%duration%"
+    fmt="%track%→%ext%→%artist%→%title%→%duration%"
   else
-    fmt="%track%→%title%→%duration%"
+    fmt="%track%→%ext%→%title%→%duration%"
   fi
 
   local uri tracklist count=0
@@ -596,25 +598,26 @@ get_album_info() {
     tracklist+=("$REPLY")
   done < <(cmd lsinfo "$uri" | parse_song_info -s "$fmt")
 
-  local t song track title dur=0
+  local t song track ext title dur=0
   for t in "${tracklist[@]}"; do
     IFS=$'\n' read -d "" -ra song <<< "${t//→/$'\n'}"
     track="${song[0]}"
+    ext="${song[1]}"
     if [[ $VA ]]; then
-      artist="${song[1]}"
+      artist="${song[2]}"
+      title="${song[3]}"
+      duration="${song[4]%%.*}"
+    else
       title="${song[2]}"
       duration="${song[3]%%.*}"
-    else
-      title="${song[1]}"
-      duration="${song[2]%%.*}"
     fi
 
     ((dur+=duration))
 
     [[ $VA ]] ||
-      printf "%0${#count}d. │ %s │ %s\n" $((track)) "$(secs_to_hms $((duration)))" "$title"
+      printf "%0${#count}d. │ %s │ %s │ %s\n" $((track)) "$ext" "$(secs_to_hms $((duration)))" "$title"
     [[ $VA ]] &&
-      printf "%0${#count}d. │ %s │ %s: %s\n" $((track)) "$(secs_to_hms $((duration)))" "$artist" "$title"
+      printf "%0${#count}d. │ %s │ %s │ %s: %s\n" $((track)) "$ext" "$(secs_to_hms $((duration)))" "$artist" "$title"
   done
 
   local trk
@@ -849,13 +852,10 @@ list_dir() {
 }
 
 list_artists() {
-
  fcmd -x list albumartist AlbumArtist
-
 }
 
 list_albums() {
-  
   local artist
   artist="$1"
 

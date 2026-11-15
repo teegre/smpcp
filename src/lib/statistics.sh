@@ -25,7 +25,7 @@
 #
 # STATISTICS
 # C : 2021/04/08
-# M : 2026/07/29
+# M : 2026/11/15
 # D : Statistics management.
 
 qdb_setup() {
@@ -432,11 +432,14 @@ skipcount() {
 song_stats() {
   # print current song statistics.
   local uri ID
+
+  state || return
+
   uri="$(get_current)"
 
   [[ $uri ]] || return
 
-  get_current "[[%name%\n]][[%artist%: ]]%title%[[\n%album%]][[ (%date%)]]"
+  get_current "[[%name%\n]][[%artist%: ]]%title%[[\n%album%]][[ (%date%)]][[\n[%ext%]]]"
   echo "$(get_elapsed -h) / $(get_duration -h)"
 
   if [[ $uri =~ ^https?: ]] || [[ $uri =~ ^cdda: ]]; then
@@ -446,6 +449,7 @@ song_stats() {
   local R r L P S
   get_song_id || return 1
   IFS='|' read R L P S < <(qdb mpdmusic 'q stat:'$SONGID' rating:@datetime(lastplayed):playcount:skipcount')
+
 
   [[ $L =~ ^1970 ]] && L="-"
 
