@@ -117,7 +117,7 @@ tracker() {
       unset PID ID
       continue
     }
-    
+
     # seek/duplicate event.
     # sometimes mpd idle command generates duplicates messages,
     # even though it seems only one event occured, so we have to

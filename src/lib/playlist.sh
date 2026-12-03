@@ -25,7 +25,7 @@
 #
 # PLAYLIST
 # C │ 2021/04/03
-# M │ 2024/03/10
+# M │ 202G/12/03
 # D │ Queue/playlist management.
 
 list_queue() {
@@ -382,6 +382,7 @@ add_album() {
     fi
 
     __album_mode
+    write_config temporary_album_mode on
 
     [[ $PLAY ]] && { 
       play 1 || return 1
@@ -425,6 +426,7 @@ add_album() {
       delete 2
   
   __album_mode
+  write_config temporary_album_mode on
 
   [[ $PLAY ]] && {
     play 1

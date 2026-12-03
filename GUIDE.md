@@ -51,7 +51,7 @@ _help_myfunction() {
 
 You can check source code of a simple plugin at: `plugins/hello/hello.sh`
 
-# API
+## API
 
 This is a summary of available libraries/functions for developing a plugin.
 
@@ -70,11 +70,11 @@ These libraries are sourced by default:
 * tracker.sh
 * volume.sh
 
-# core.sh
+## core.sh
 
 **core.sh** contains general purpose utility functions.
 
-## Environment variables
+### Environment variables
 
 `SMPCP_ASSETS` assets directory.  
 `SMPCP_CACHE` cache directory (used for album art images).  
@@ -82,25 +82,25 @@ These libraries are sourced by default:
 `SMPCP_SETTINGS` settings file.  
 `SMPCP_ICON` default icon (for notifications).
 
-## Functions
+### Functions
 
-### _date
+#### _date
 
 Usage: `_date <format> [unix_timestamp]`
 
 Prints actual date/time or unix timestamp in the given format.
 
-### secs_to_hms
+#### secs_to_hms
 
 Usage: `secs_to_hms <duration_in_seconds>`
 
 Convert a duration in seconds to `[[W week(s),] [D day(s),]] [HH:]MM:SS`
 
-### now
+#### now
 
 Prints current date and time (`YYYY-MM-DD HH:MM:SS`).
 
-### logme
+#### logme
 
 Usage: `logme <message>`  
 Usage: `logme --clear`  
@@ -116,20 +116,20 @@ Log file is stored in `$HOME/.config/smpcp/log`
 
 `<message>` can contain new line character.
 
-### get_ext
+#### get_ext
 
 Usage: `get_ext <uri>`
 
 Prints lower case file extension.
 
-### max
+#### max
 
 Usage: `max <value1> <value2> ... <valueN>`  
 Usage: `<command> | max`
 
 Prints max value.
 
-### message
+#### message
 
 Usage: `message <E|M|W> <message>`
 
@@ -139,26 +139,26 @@ Prints a message on stdout or stderr.
 `M` stands for MESSAGE.  
 `W` stands for WARNING.
 
-### read_config
+#### read_config
 
 Usage: `read_config <parameter>`
 
 Reads from configuration file and prints value for the given parameter.
 
-### write_config
+#### write_config
 
 Usage: `write_config <parameter> <value>`
 
 Writes value for the given parameter in the configuration file.  
 Appends parameter to configuration file if not already present.
 
-### remove_config
+#### remove_config
 
 `Usage: remove_config <parameter>`
 
 Removes a parameter from the configuration file.
 
-### check_pid
+#### check_pid
 
 Usage: `check_pid <pid>`
 
@@ -166,7 +166,7 @@ Checks whether the given process is running or not.
 
 Returns exit status 0 if true, 1 otherwise.
 
-### wait_for_pid
+#### wait_for_pid
 
 Usage: `wait_for_pid <duration> <pid>`
 
@@ -174,29 +174,29 @@ Waits for process to terminate for a given duration in seconds.
 
 Returns exit status 0 if process ended, 1 otherwise.
 
-### is_daemon
+#### is_daemon
 
 Checks whether **smpcpd** is running or not.
 
 Returns exit status 0 if true, 1 otherwise.
 
-### update_daemon
+#### update_daemon
 
 Sends HUP signal to **smpcpd** to notify it to add new songs to the queue.
 
-# client.sh
+## client.sh
 
 **client.sh** is a basic MPD client.
 
-## Functions
+### Functions
 
-### is_mpd
+#### is_mpd
 
 Checks whether MPD is running or not.
 
 Returns exit status 0 if true, 1 otherwise.
 
-### cmd
+#### cmd
 
 Usage: `cmd [-x] <mpd_command> [options]`
 
@@ -210,7 +210,7 @@ Check MPD Protocol Documentation for the full list of commands:
 It prevents netcat from prematurely returning while an expensive task is running
 (i.e listall).
 
-### fcmd
+#### fcmd
 
 Usage: `fcmd [-c] [-x] <mpd_command> [options] <key[+key2+...+keyN]>`
 
@@ -224,7 +224,7 @@ Example: printing the current song bitrate:
 
 `fcmd status bitrate`
 
-### state
+#### state
 
 Usage: `state [-p]`
 
@@ -232,7 +232,7 @@ Returns exit status 0 if playing or paused, 1 if stopped.
 
 `-p` prints actual state. Can be *play*, *pause* or *stop*.
 
-### parse_song_info
+#### parse_song_info
 
 `Usage: parse_song_info [-s] [format]`
 
@@ -294,7 +294,7 @@ Available metadata are:
 * %pos%
 * %id%
 
-### get_current, get_next, get_previous
+#### get_current, get_next, get_previous
 
 Usage: `get_current [format]`  
 Usage: `get_next [format]`  
@@ -302,13 +302,13 @@ Usage: `get_previous [format]`
 
 Display specific info about current, next or previous song in the current queue.
 
-### get_info
+#### get_info
 
 Usage: `get_info <uri> [format]`
 
 Display specific info for given **uri**.
 
-### get_duration, get_elapsed
+#### get_duration, get_elapsed
 
 Usage: `get_duration [-h]`  
 Usage: `get_elapsed [-h]`
@@ -316,20 +316,20 @@ Usage: `get_elapsed [-h]`
 Display song duration or elapsed time in seconds.  
 `-h` print time in a human readable format.
 
-### album_uri
+#### album_uri
 
 Usage: `album_uri [uri]`
 
 Strip filename part from current song path or given **uri**.
 
-### get_music_dir
+#### get_music_dir
 
 Print music directory location from **mpd** config command.
 If it fails, reads from **smpcp** settings.
 
 Exit status: 0 success, 1 failed.
 
-### get_albumart
+#### get_albumart
 
 Usage: `get_albumart [uri]`
 
@@ -342,21 +342,20 @@ cover image file.
 
 If a thumbnail already exists for this album, *get_album_art* prints its path.
 
-# notify.sh
+## notify.sh
 
 **notify.sh** contains notification functions.
 
-## Functions
+### Functions
 
-### notify_song
+#### notify_song
 
 Usage: `notify_song [uri]`
 
 Displays a notification including album art for the current song or the given **uri**.
 
-## notify_player
+#### notify_player
 
 Usage: `notify_player <message>`
 
 Displays a notification with player status and a given message.
-

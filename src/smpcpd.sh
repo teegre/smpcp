@@ -25,7 +25,7 @@
 #
 # SMPCPD
 # C : 2021/04/10
-# M : 2026/03/17
+# M : 2026/12/03
 # D : Music non stop daemon.
 
 declare SMPCP_LIB="${HOME}/.local/lib/smpcp"
@@ -108,8 +108,9 @@ add_songs() {
     touch "$SMPCPD_LOCK"
     notify_player "Now adding songs..."
     get_rnd | add
-    plugin_notify "added"
     __song_mode
+    plugin_notify "added"
+    write_config temporary_album_mode off
     rm "$SMPCPD_LOCK"
     [[ $(state -p) == "stop" ]] && play
     return 0
