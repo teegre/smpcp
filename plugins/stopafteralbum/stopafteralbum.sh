@@ -25,7 +25,7 @@
 #
 # STOP AFTER ALBUM PLUGIN
 # C : 2026/12/03
-# M : 2026/12/03
+# M : 2026/12/04
 # D : In normal/album mode stop playback when album is over.
 
 # version
@@ -37,11 +37,11 @@ help_stopafteralbum() {
 
 plug_stopafteralbum() {
 
-    state || return
-
     local temp_album_mode actual_mode
     temp_album_mode="$(read_config temporary_album_mode)"
     actual_mode="$(read_config mode)"
+
+    state || { message M "nothing to dp."; return; }
 
     [[ $temp_album_mode == "off" && $actual_mode != "album" ]] && {
         message M "nothing to do."
@@ -51,14 +51,6 @@ plug_stopafteralbum() {
     local cur nx
     cur="$(get_current "%album%")" || return
     nx="$(get_next "%album%")" || return
-
-    [[ $nx ]] || write_config stop_after_album off;
-
-    [[ $nx != $cur ]] && {
-        oneshot &> /dev/null || oneshot on
-        write_config stop_after_album off
-        return
-    }
 
     local pgstatus
     pgstatus="$(read_config stop_after_album)" || "off"
@@ -71,6 +63,11 @@ plug_stopafteralbum() {
     esac
 
     message M "stop after album: ${1}."
+
+    [[ $nx != $cur ]] && {
+        oneshot &> /dev/null || oneshot on &> /dev/null
+        write_config stop_after_album off
+    }
 }
 
 __plug_stopafteralbum_notify() {
