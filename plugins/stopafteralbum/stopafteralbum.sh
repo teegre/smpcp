@@ -41,7 +41,7 @@ plug_stopafteralbum() {
     temp_album_mode="$(read_config temporary_album_mode)"
     actual_mode="$(read_config mode)"
 
-    state || { message M "nothing to dp."; return; }
+    state || { message M "nothing to do."; return; }
 
     [[ $temp_album_mode == "off" && $actual_mode != "album" ]] && {
         message M "nothing to do."
